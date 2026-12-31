@@ -3,7 +3,7 @@
 独立的中文静态站点。双击 [docs/index.html](docs/index.html) 即可预览，无需安装依赖或连接网络。也可在项目根目录运行以下命令，访问 http://127.0.0.1:4173/ 。
 
 ~~~sh
-python3 -m http.server --bind 127.0.0.1 --directory site 4173
+python3 -m http.server --bind 127.0.0.1 --directory docs 4173
 ~~~
 
 - docs/index.html 包含首页与交付示例入口，示例的步骤和命令在 docs/site.js 中。
