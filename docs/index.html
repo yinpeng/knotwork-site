@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Knotwork 在本地 Git 仓库中协调 AI 实现、独立评审与验证，保留每次交付的依据。">
+  <title>Knotwork · 本地优先的 AI 编程交付工具</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><img alt="" src="mark.svg" width="37" height="37">Knotwork</a>
+  <button id="menu" aria-controls="links" aria-expanded="false">菜单</button>
+  <nav id="links" aria-label="主导航">
+    <a href="index.html#flow">交付流程</a>
+    <a href="guide.html">快速开始</a>
+    <a href="guide.html#cli">命令参考</a>
+    <a class="outline" href="guide.html#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>一行安装</a>
+  </nav>
+</div></header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>本地优先的 AI 编程交付工具</div>
+      <h1>从一张任务卡，<br>到一次<em>可靠交付</em>。</h1>
+      <p>Knotwork 在本地协调 AI 实现、独立评审和自动验证。集成前，核对获批的 Git 提交和测试结果。</p>
+      <div class="buttons">
+        <a class="primary" href="guide.html">快速开始 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="outline" href="#flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>查看交付示例</a>
+      </div>
+      <div class="online"><pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre></div>
+      <small>开发预览版 · macOS ARM64 / Linux x86_64 · <a class="textlink" href="guide.html#builds">下载与校验</a></small>
+    </div>
+    <img class="art" src="stack.svg" alt="任务卡、实现代码、Git 提交三层叠放，批准标记对应已验证的提交" width="610" height="492">
+  </section>
+  <section id="flow" class="flow">
+    <div class="wrap">
+      <div class="kicker">WORKFLOW</div>
+      <h2>一次交付，五个步骤</h2>
+      <p class="intro">用「拒绝空白标题」这张示例任务卡，走一遍从需求到集成的过程。</p>
+      <div class="demo">
+        <div id="steps" role="group" aria-label="选择交付步骤"></div>
+        <div id="scene" aria-live="polite">
+          <div><h3 id="heading">创建任务卡</h3><p id="detail">用 Markdown 记录需求与验收标准，和代码一起提交。</p></div>
+          <div class="terminal"><div class="termhead"><span>终端示例</span><span id="count"></span></div><pre id="example">knotwork task create "拒绝空白标题" --slug title-check</pre></div>
+        </div>
+      </div>
+      <a class="textlink" href="guide.html#first">在本地试一遍 →</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>Knotwork</strong><span>© 2026 Authine</span><a href="legal.html">版权与许可</a><a href="guide.html#cli">命令参考</a><a href="guide.html#builds">安装说明</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Knotwork 在本地 Git 仓库中协调 AI 实现、独立评审与验证，保留每次交付的依据。">
+  <title>快速开始与命令参考 · Knotwork</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><img alt="" src="mark.svg" width="37" height="37">Knotwork</a>
+  <button id="menu" aria-controls="links" aria-expanded="false">菜单</button>
+  <nav id="links" aria-label="主导航">
+    <a href="index.html#flow">交付流程</a>
+    <a href="guide.html">快速开始</a>
+    <a href="guide.html#cli">命令参考</a>
+    <a class="outline" href="guide.html#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>一行安装</a>
+  </nav>
+</div></header>
+<main class="wrap guide">
+  <aside><strong>使用指南</strong>
+    <a href="#first">本地快速开始</a>
+    <a href="#delivery">第一次 AI 交付</a>
+    <a href="#cli">命令参考</a>
+    <a href="#builds">一行安装</a>
+  </aside>
+  <article>
+    <div class="kicker">GET STARTED</div>
+    <h1 id="first">本地快速开始</h1>
+    <p>准备好 Git 和<a href="#builds">带 Web 工作台的 Knotwork</a>，就能在一个空仓库里创建任务并浏览工作台。这一步无需 AI 账号。</p>
+    <h3>1. 创建独立的练习仓库</h3>
+    <p>在 macOS 或 Linux 终端执行。后续命令沿用同一个终端。</p>
+    <pre>knotwork --version &amp;&amp; git --version
+demo=$(mktemp -d) &amp;&amp; cd "$demo" &amp;&amp; git init
+pwd</pre>
+    <p>确认输出路径是新建的临时目录。若任一命令失败，请先停止并检查安装和工作目录。</p>
+    <h3>2. 创建并查看第一张任务卡</h3>
+    <pre>printf '.knotwork/\n' &gt; .gitignore
+printf '# 借阅角\n\n每人一次可以借一本书。\n' &gt; README.md
+knotwork task create "补充归还说明" --slug return-book
+knotwork task list
+knotwork task show 0001</pre>
+    <p>新仓库默认从 0001 编号。打开 <code>specs/0001-return-book.md</code>，保留开头的任务编号和标题，将正文替换为下面的内容。</p>
+    <pre>## 目标
+在 README.md 说明如何归还图书。
+
+## 范围
+仅调整 README.md，保留原有借阅规则。
+
+## 验收标准
+增加“请在两周内将书放回原处。”</pre>
+    <h3>3. 在工作台核对需求</h3>
+    <pre>knotwork web --read-only</pre>
+    <p>在浏览器的任务列表中找到 0001，检查标题和正文。按 Ctrl+C 停止服务。请在可信本机使用，服务没有账户认证，避免转发端口或分享会话及命令日志。</p>
+    <h2 id="delivery">第一次 AI 交付</h2>
+    <p>以下步骤会调用 AI 服务，可能产生费用。先准备好已登录且支持所需权限的 Codex CLI 和 Git 提交身份。在练习仓库内确认任务卡已保存，再把需求与示例文件提交到当前分支。</p>
+    <pre>git add .gitignore README.md specs/0001-return-book.md
+git commit -m "记录归还说明需求"</pre>
+    <p>确认提交成功后，启动一次需要人工验收的交付。执行期间请让 Knotwork 独占任务工作树、索引和任务分支。</p>
+    <pre>knotwork delivery start 0001 --confirm --require-acceptance
+knotwork delivery show 0001</pre>
+    <p>等待验收时启动命令会返回 1。以交付详情为准，只有看到 <code>paused/awaiting_acceptance</code> 才进入验收。练习仓库没有配置项目验证，独立评审通过后还需亲自检查变更。</p>
+    <p>通过工作台核对差异，确定仅 README.md 新增了归还说明。满意后手动接受，再确认当前分支和工作树干净，最后单独执行集成。</p>
+    <pre>knotwork delivery accept 0001
+git status --short --branch</pre>
+    <pre>knotwork integrate 0001</pre>
+    <h2 id="cli">命令参考</h2>
+    <p>以下查询命令以练习仓库的任务为例。完整参数可在对应命令后追加 <code>--help</code> 查看。</p>
+    <dl>
+      <dt>列出已登记任务</dt><dd>knotwork task list</dd>
+      <dt>查看任务状态</dt><dd>knotwork task show 0001</dd>
+      <dt>查看交付详情</dt><dd>knotwork delivery show 0001</dd>
+      <dt>查看工作树</dt><dd>knotwork workspace show 0001</dd>
+      <dt>查看运行历史</dt><dd>knotwork run list</dd>
+      <dt>打开只读工作台</dt><dd>knotwork web --read-only</dd>
+    </dl>
+    <h2 id="builds">一行安装</h2>
+    <p>Knotwork 0.1.0-dev · f121aecf55e3 · 开发预览版。安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
+    <pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre>
+    <p>脚本按系统架构下载并校验压缩包，安装至 ~/.local/bin，保留许可和示例。若已有 knotwork，使用 knotwork-preview 并排安装。已有同名目标时停止。按终端提示检查 PATH，后续示例请用实际命令名。</p>
+    <h3>手动下载</h3>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz">macOS · Apple Silicon</a>（未经 Developer ID 签名及 Apple 公证，系统可能阻止运行）</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz">Linux · x86_64</a>（glibc 环境，需 libgcc_s）</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/SHA256SUMS">SHA-256 校验清单</a>。手动安装时请核对摘要，解压并保留整个目录，运行 bin/knotwork --version。使用工作台需要 Git，调用 Agent 需另行配置对应 CLI。</p>
+    <a class="textlink" href="#first">返回快速开始 ↑</a>
+  </article>
+</main>
+<footer><div class="wrap"><strong>Knotwork</strong><span>© 2026 Authine</span><a href="legal.html">版权与许可</a><a href="guide.html#cli">命令参考</a><a href="guide.html#builds">安装说明</a></div></footer>
+</body>
+</html>
