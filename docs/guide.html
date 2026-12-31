@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Knotwork 在本地 Git 仓库中协调 AI 实现、独立评审与验证，保留每次交付的依据。">
-  <title>快速开始与命令参考 · Knotwork</title>
+  <title>快速开始、项目配置与 AI 写卡 · Knotwork</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
@@ -24,6 +24,8 @@
   <aside><strong>使用指南</strong>
     <a href="#first">本地快速开始</a>
     <a href="#delivery">第一次 AI 交付</a>
+    <a href="#config">项目配置</a>
+    <a href="#skill">让 AI 写任务卡</a>
     <a href="#cli">命令参考</a>
     <a href="#builds">安装与升级</a>
   </aside>
@@ -31,6 +33,7 @@
     <div class="kicker">GET STARTED</div>
     <h1 id="first">本地快速开始</h1>
     <p>准备好 Git 和<a href="#builds">带 Web 工作台的 Knotwork</a>，就能在一个空仓库里创建任务并浏览工作台。这一步无需 AI 账号。</p>
+    <p>已有项目可直接查看<a href="#config">项目配置</a>和<a href="#skill">让 AI 写任务卡</a>。下方练习用默认配置手动建卡。</p>
     <h3>1. 创建独立的练习仓库</h3>
     <p>在 macOS 或 Linux 终端执行。后续命令沿用同一个终端。</p>
     <pre>knotwork --version &amp;&amp; git --version
@@ -67,6 +70,81 @@ knotwork delivery show 0001</pre>
     <pre>knotwork delivery accept 0001
 git status --short --branch</pre>
     <pre>knotwork integrate 0001</pre>
+    <h2 id="config">配置项目 · knotwork.toml</h2>
+    <p>用默认目录写卡、用 Codex 实现和评审时，可以跳过配置。若要统一任务编号、限制工作台写入或指定评审工具，请在 <strong>Git 主工作树根目录</strong>创建 <code>knotwork.toml</code>。在关联工作树中执行命令也会读取主树的配置。用 <code>git worktree list</code> 查看路径，第一项是主工作树。</p>
+    <p>团队可以提交这份文件。把 <code>/.knotwork/</code> 加入根目录的 <code>.gitignore</code>，让运行记录留在本机。密钥和令牌由本机 CLI 管理。已有配置时只合并需要的键，避免重复表名或覆盖已有设置。</p>
+    <h3>给新项目的配置示例</h3>
+    <p>下面是 TOML 文件内容。它沿用练习仓库的编号和路径，并将 Web 服务设为只读。保存后重新运行 <code>knotwork task list</code> 检查配置能否读取，重启工作台后查看只读设置。</p>
+    <pre id="minimal">[project]
+prefix = ""
+
+[paths]
+specs = "specs"
+resources = "knotwork"
+
+[web]
+read_only = true
+
+[delivery]
+max_revisions = 3</pre>
+    <p><strong>任务编号和路径。</strong> 空前缀的新项目从 <code>0001</code> 开始。新项目若用 <code>prefix = "BOOK"</code>，首张卡的编号为 <code>BOOK-0001</code>，后续命令也要用完整编号。<code>specs</code> 指定任务卡目录，<code>resources</code> 指定项目共享资源目录。调整配置不会自动迁移已有文件或重新登记任务。</p>
+    <p><strong>工作台和修订。</strong> 省略 <code>read_only</code> 时，页面初始只读，可以申请操作权限。设为 <code>true</code> 会禁止申请，命令行选项优先。<code>max_revisions</code> 是首次实现之后评审与验证共用的修订次数，默认 3，设为 0 就不再自动修订。一次交付按命令行、任务卡、项目配置、内置值的顺序取值。</p>
+    <h3>让 Codex 实现、Claude Code 评审</h3>
+    <p>先安装并登录两个 CLI，再将下列内容合入同一个文件。配置名可以自取，<code>implement</code> 和 <code>review</code> 引用上面定义的名字。只用 Codex 时可省略整个示例。模型留空时沿用相应 CLI 默认值。</p>
+    <pre id="profiles">[agents.profiles.coding]
+harness = "codex"
+
+[agents.profiles.checking]
+harness = "claude"
+
+[agents.purposes]
+implement = "coding"
+review = "checking"</pre>
+    <p>新交付为每个角色按命令行、任务卡、项目用途配置、内置 Codex 的顺序选择。恢复已有交付会沿用原先选定的配置。写卡时使用的 AI 工具可以与交付时的选择不同。</p>
+    <h3>按项目启用自动验证</h3>
+    <p>默认不启用工具链。下面只适用于在根目录提交了 <code>package.json</code> 和 <code>pnpm-lock.yaml</code> 的可信 Node 项目。先安装项目指定版本的 pnpm，并确认有同名测试与构建脚本。前面的纯文档练习无需这段配置。</p>
+    <pre id="node-example">[toolchains]
+enabled = ["node"]
+
+[toolchains.node]
+dir = "."
+manager = "pnpm"
+verify = ["test", "build"]</pre>
+    <p>准备工作树时安装依赖，正式评审通过后依次运行测试和构建。仅填写工具链子表不会启用它。可在安装包的 <code>config-examples/</code> 中查看 Node、Python、Rust 和 Node + Python 示例。</p>
+    <h3 id="package">找到安装包里的模板和技能</h3>
+    <p>通过官网脚本安装时，在目标项目根目录执行下面的命令并保留当前终端。并排安装请将第一行改为 <code>kw=knotwork-preview</code>。如果自定义了安装目录，请把第二行的目录改为实际路径。</p>
+    <pre id="find-package">kw=knotwork
+exe=$(readlink "$HOME/.local/bin/$kw") &amp;&amp;
+pkg=$(dirname "$(dirname "$exe")") &amp;&amp;
+ls "$pkg/knotwork.example.toml" "$pkg/config-examples" "$pkg/skills/knotwork-task"</pre>
+    <p>若使用手动解压包，直接设置 <code>pkg="/实际路径/解压后的目录"</code>，该目录内应包含 <code>bin/</code> 和 <code>skills/</code>。找不到这些文件时请先核对安装来源。完整配置模板为 <code>$pkg/knotwork.example.toml</code>，可打开后按需选用。</p>
+    <h2 id="skill">让 AI 写任务卡</h2>
+    <p>把需求告诉 Codex 或 Claude Code，使用 <code>knotwork-task</code> 技能先讨论范围和验收标准，确认后再让 AI 建卡。这个技能随分发包提供，需要单独放入 AI 工具的技能目录。手写任务卡可以跳过这一步。</p>
+    <h3>1. 安装到目标项目</h3>
+    <p>先按<a href="#package">查找安装包</a>的说明设置 <code>pkg</code>。在目标 Git 项目根目录运行下面的命令。默认使用 Codex，Claude Code 用户把第一行改为 <code>skills=.claude/skills</code>。</p>
+    <pre id="copy-skill">skills=.agents/skills
+src="$pkg/skills/knotwork-task"
+dest="$skills/knotwork-task"
+if [ -z "$pkg" ] || [ ! -f "$src/SKILL.md" ] || [ ! -f "$src/assets/body.md" ]; then
+  echo "请先核对安装包路径"
+elif [ -e "$dest" ] || [ -L "$dest" ]; then
+  echo "已有技能，未覆盖。请比较两个目录后再更新"
+else
+  mkdir -p "$skills" &amp;&amp; cp -R "$src" "$dest" &amp;&amp; ls "$dest/SKILL.md" "$dest/assets/body.md"
+fi</pre>
+    <p>如果希望个人跨项目使用，把第一行换成 <code>skills="$HOME/.agents/skills"</code>（Codex）或 <code>skills="$HOME/.claude/skills"</code>（Claude Code）。保留整个目录，包括正文模板 <code>assets/body.md</code>。升级 Knotwork 后，已复制的技能需要单独更新。</p>
+    <h3>2. 在 AI 会话里起草</h3>
+    <p>在项目根目录打开新的 AI 会话。下面的文字发给 AI，不在终端执行。Codex 用 <code>$knotwork-task</code>，Claude Code 把每条开头换成 <code>/knotwork-task</code>。若找不到技能，检查目录层级并重开会话。</p>
+    <pre>$knotwork-task 请先阅读 README.md，起草一张“补充归还说明”的任务卡。只改 README.md，保留每人一次借一本书的规则，补充两周内归还的要求。给出目标、范围和可检查的验收标准。只在对话里给草稿，不写文件、不分配编号。</pre>
+    <h3>3. 确认后建卡，或修订已有卡</h3>
+    <p><strong>还没有这张卡时</strong>，确认草稿后再发送下面的请求。先确认 AI 会话能执行 <code>knotwork --version</code>。如果并排安装了预览版，请在请求中明确指定使用 <code>knotwork-preview</code>。</p>
+    <pre>$knotwork-task 按刚确认的草稿创建一张正式任务卡，短名用 return-book。用 Knotwork 分配编号并登记，填好正文后返回实际编号、路径和验收标准。不要提交、启动交付或修改 README.md。</pre>
+    <p><strong>已经跟着快速开始创建了 0001 时</strong>，跳过上面的建卡请求，直接请 AI 修订原卡。其他项目请换成实际完整编号。</p>
+    <pre>$knotwork-task 请修订已有的 0001，只在验收标准里明确必须增加“请在两周内将书放回原处。”保留原编号、路径和其余内容。不要新建卡、提交或启动交付。</pre>
+    <p>正式建卡通过 <code>knotwork task create</code> 分配编号并登记，新卡仍是草稿状态。修订原卡不占新编号。用以下命令核对登记结果，并打开列出的 Markdown 文件检查正文。</p>
+    <pre>knotwork task list
+knotwork task show 0001</pre>
+    <p>如需调整，可以继续让 AI 修订同一张卡。写卡不会自动提交、确认或启动交付。准备好后按<a href="#delivery">第一次 AI 交付</a>的步骤提交任务卡及所需附件，替换示例中的路径和编号。</p>
     <h2 id="cli">命令参考</h2>
     <p>以下查询命令以练习仓库的任务为例。完整参数可在对应命令后追加 <code>--help</code> 查看。</p>
     <dl>
@@ -80,6 +158,7 @@ git status --short --branch</pre>
     <h2 id="builds">安装与升级</h2>
     <p>Knotwork 0.1.0-dev · f121aecf55e3 · 开发预览版。安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
     <pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre>
+    <p>安装包附带<a href="#package">配置模板和技能目录</a>。可以按<a href="#config">项目配置</a>选用工具链，或<a href="#skill">让 AI 起草第一张任务卡</a>。</p>
     <p>首次安装和升级使用同一条命令。升级前请先结束正在运行的交付并关闭工作台，安装期间不要手动改动安装目录。脚本不会停止正在运行的进程。</p>
     <p>脚本识别 ~/.local/bin 下由本站安装的 knotwork 或 knotwork-preview。版本相同时直接退出。有新版时，先校验压缩包和版本、试运行，再切换命令链接，保留旧版目录。使用自定义安装目录时，升级需指定相同的 KNOTWORK_INSTALL_DIR。</p>
     <p>若已有 Cargo 等其他来源的 knotwork，本站版本使用 knotwork-preview 并排安装。请按终端提示核对 PATH，并在后续示例中使用实际命令名。</p>
