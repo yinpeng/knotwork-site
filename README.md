@@ -10,13 +10,15 @@ python3 -m http.server --bind 127.0.0.1 --directory docs 4173
 - docs/guide.html 包含本地上手、命令速查及版本说明。随 CLI 变更核对命令，发布后再补充经过验证的版本链接及校验值。
 - docs/style.css、docs/mark.svg、docs/stack.svg 是共享样式和原创插画。
 
-## 在线安装
+## 在线安装与升级
 
 官网 https://yinpeng.github.io/knotwork-site/ 提供 macOS ARM64 与 Linux x86_64 开发预览版。安装前请阅读 [预览版许可](docs/PREVIEW.txt)。
 
 ~~~sh
 curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh
 ~~~
+
+升级前请结束交付并关闭工作台。重复运行同一命令即可升级本站安装的版本，同版本直接退出。保留旧版目录及其他来源的安装。
 
 仅使用 docs/ 下的静态文件部署。构建产物与校验清单见 GitHub Releases。更新版本时同时核对安装脚本中的摘要、平台和指南中的下载入口。
 

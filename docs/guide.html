@@ -17,7 +17,7 @@
     <a href="index.html#flow">交付流程</a>
     <a href="guide.html">快速开始</a>
     <a href="guide.html#cli">命令参考</a>
-    <a class="outline" href="guide.html#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>一行安装</a>
+    <a class="outline" href="guide.html#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>安装与升级</a>
   </nav>
 </div></header>
 <main class="wrap guide">
@@ -25,7 +25,7 @@
     <a href="#first">本地快速开始</a>
     <a href="#delivery">第一次 AI 交付</a>
     <a href="#cli">命令参考</a>
-    <a href="#builds">一行安装</a>
+    <a href="#builds">安装与升级</a>
   </aside>
   <article>
     <div class="kicker">GET STARTED</div>
@@ -77,10 +77,12 @@ git status --short --branch</pre>
       <dt>查看运行历史</dt><dd>knotwork run list</dd>
       <dt>打开只读工作台</dt><dd>knotwork web --read-only</dd>
     </dl>
-    <h2 id="builds">一行安装</h2>
+    <h2 id="builds">安装与升级</h2>
     <p>Knotwork 0.1.0-dev · f121aecf55e3 · 开发预览版。安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
     <pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre>
-    <p>脚本按系统架构下载并校验压缩包，安装至 ~/.local/bin，保留许可和示例。若已有 knotwork，使用 knotwork-preview 并排安装。已有同名目标时停止。按终端提示检查 PATH，后续示例请用实际命令名。</p>
+    <p>首次安装和升级使用同一条命令。升级前请先结束正在运行的交付并关闭工作台，安装期间不要手动改动安装目录。脚本不会停止正在运行的进程。</p>
+    <p>脚本识别 ~/.local/bin 下由本站安装的 knotwork 或 knotwork-preview。版本相同时直接退出。有新版时，先校验压缩包和版本、试运行，再切换命令链接，保留旧版目录。使用自定义安装目录时，升级需指定相同的 KNOTWORK_INSTALL_DIR。</p>
+    <p>若已有 Cargo 等其他来源的 knotwork，本站版本使用 knotwork-preview 并排安装。请按终端提示核对 PATH，并在后续示例中使用实际命令名。</p>
     <h3>手动下载</h3>
     <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz">macOS · Apple Silicon</a>（未经 Developer ID 签名及 Apple 公证，系统可能阻止运行）</p>
     <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz">Linux · x86_64</a>（glibc 环境，需 libgcc_s）</p>

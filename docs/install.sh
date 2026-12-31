@@ -32,26 +32,57 @@ install_knotwork() (
         *) die '本预览版支持 macOS Apple Silicon 和 Linux x86_64 (glibc)。' ;;
     esac
     [ "$#" -le 1 ] || die '用法：sh install.sh [本地预览包.tar.gz]'
-    base=knotwork-0.1.0-dev-f121aecf55e3-$platform
+    version=0.1.0-dev
+    revision=f121aecf55e3
+    base=knotwork-$version-$revision-$platform
     bin=${KNOTWORK_INSTALL_DIR:-"$HOME/.local/bin"}
     case "$bin" in /*) ;; *) die '安装目录需为绝对路径。';; esac
-    name=knotwork
-    if command -v knotwork >/dev/null 2>&1 || [ -e "$bin/knotwork" ] || [ -L "$bin/knotwork" ]; then
-        name=knotwork-preview
-    fi
-    target=$bin/$name
-    dest=$bin/.$base
-    for file in "$dest" "$target"; do
-        if [ -e "$file" ] || [ -L "$file" ]; then die "已存在，未覆盖 $file"; fi
-    done
     mkdir -p "$bin"
+    dest=$bin/.$base
+
+    # Recognize the exact local layout used by the first public installer.
+    managed_target() {
+        [ -L "$1" ] || return 1
+        link=$(readlink "$1") || return 1
+        dir=${link%/bin/knotwork}
+        [ "$link" = "$dir/bin/knotwork" ] && [ "${dir%/*}" = "$bin" ] || return 1
+        printf '%s\n' "${dir##*/}" | LC_ALL=C grep -Eq "^\.knotwork-[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?-[a-f0-9]{12}-$platform$" || return 1
+        [ ! -L "$dir" ] && [ ! -L "$dir/bin" ] && [ ! -L "$link" ] &&
+            [ -f "$link" ] && [ -x "$link" ] &&
+            [ -s "$dir/LICENSE.txt" ] && [ -s "$dir/THIRD-PARTY-NOTICES.txt" ] ||
+            die "安装目录不完整，保留原状 $dir"
+        previous=$link
+        target=$1
+    }
+
+    previous=
+    target=
+    if ! managed_target "$bin/knotwork" && ! managed_target "$bin/knotwork-preview"; then
+        target=$bin/knotwork
+        if command -v knotwork >/dev/null 2>&1 || [ -e "$target" ] || [ -L "$target" ]; then
+            target=$bin/knotwork-preview
+        fi
+        if [ -e "$target" ] || [ -L "$target" ]; then die "已有非本站安装，未覆盖 $target"; fi
+    fi
+    if [ "$previous" = "$dest/bin/knotwork" ]; then
+        printf '已是官网当前版本 %s · %s，保留 %s\n' "$version" "$revision" "$target"
+        exit 0
+    fi
+    if [ -e "$dest" ] || [ -L "$dest" ]; then die "版本目录已存在，请先核对 $dest"; fi
     temp=$(mktemp -d "$bin/.knotwork-download.XXXXXXXX")
-    trap 'rm -f "$temp/pkg"; rmdir "$temp" 2>/dev/null || true' EXIT
+    lock=$bin/.knotwork-install.lock
+    locked=no
+    cleanup() {
+        if [ "$locked" = yes ]; then rmdir "$lock" || true; fi
+        rm -f "$temp/pkg" "$temp/next"
+        rmdir "$temp" 2>/dev/null || printf '请核对暂存目录 %s\n' "$temp" >&2
+    }
+    trap cleanup EXIT
     trap 'exit 1' HUP INT TERM
     if [ "$#" -eq 1 ]; then
         cat <"$1" > "$temp/pkg"
     else
-        curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/$base.tar.gz" -o "$temp/pkg"
+        curl --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 20 --retry 2 "https://github.com/yinpeng/knotwork-site/releases/download/v$version.$revision/$base.tar.gz" -o "$temp/pkg"
     fi
     if command -v sha256sum >/dev/null 2>&1; then
         sum=$(sha256sum < "$temp/pkg")
@@ -63,10 +94,32 @@ install_knotwork() (
     for file in LICENSE.txt THIRD-PARTY-NOTICES.txt licenses/rust-1.101.0/COPYRIGHT-library.html; do
         [ -s "$temp/$base/$file" ] || die '许可文件不完整。'
     done
-    "$temp/$base/bin/knotwork" --version || die "运行检查失败，请检查平台与系统兼容性。暂存目录 $temp"
+    info=$("$temp/$base/bin/knotwork" --version) || die '新版运行检查失败，未切换命令。'
+    case "$info" in
+        "knotwork $version (commit $revision,"*) ;;
+        *) die "版本与发布信息不匹配，未切换命令 $info" ;;
+    esac
+
+    # Serialize only publication. Downloads never block the current command.
+    mkdir "$lock" 2>/dev/null || die "无法取得安装锁，确认没有安装进程后检查 $lock"
+    locked=yes
+    if [ -e "$dest" ] || [ -L "$dest" ]; then die "版本目录已变化，未覆盖 $dest"; fi
+    if [ -n "$previous" ]; then
+        [ -L "$target" ] && [ "$(readlink "$target")" = "$previous" ] && [ -f "$target" ] ||
+            die '原命令已变化，未切换。'
+    elif [ -e "$target" ] || [ -L "$target" ]; then
+        die "安装目标已变化，未覆盖 $target"
+    fi
     mv "$temp/$base" "$dest"
-    ln -s "$dest/bin/knotwork" "$target"
-    printf '已安装 %s\n许可和示例位于 %s\n' "$target" "$dest"
+    if [ -n "$previous" ]; then
+        ln -s "$dest/bin/knotwork" "$temp/next"
+        mv -f "$temp/next" "$target" || die "切换失败，新版本保留在 $dest"
+        printf '已升级 %s，旧版保留在 %s\n' "$target" "$previous"
+    else
+        ln -s "$dest/bin/knotwork" "$target"
+        printf '已安装 %s\n' "$target"
+    fi
+    printf '%s\n许可和示例位于 %s\n' "$info" "$dest"
     case ":$PATH:" in *":$bin:"*) ;; *) printf '可在终端运行 export PATH="%s:$PATH"\n' "$bin";; esac
 )
 install_knotwork "$@"
