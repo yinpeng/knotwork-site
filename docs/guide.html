@@ -53,25 +53,25 @@
     <p>保持终端运行。只想浏览时可用 <code>knotwork web --read-only</code>，此时不能在页面启用操作。本地服务没有账户认证，请只在可信主机使用，避免转发端口。分享截图前留意路径、会话、日志和未跟踪文件。</p>
     <h3>1. 从概览找到任务</h3>
     <p>先看左上角的项目名。想知道哪里需要你决定，点「待处理」；想找已具备集成条件的交付，点「待集成」。要看全部任务，点顶栏「任务」，按编号或标题搜索。</p>
-    <figure class="workbench-shot"><a href="images/workbench-overview.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 借阅角概览，待开始为 3，右上角可启用操作"><img src="images/workbench-overview.png" alt="借阅角概览，待开始为 3，右上角可启用操作" width="1200" height="259" loading="lazy"></a><figcaption>从概览查看数量，点击分类进入任务列表 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-overview.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 借阅角概览，待开始为 3，右上角可启用操作"><img src="images/workbench-overview.png" alt="借阅角概览，待开始为 3，右上角可启用操作" width="1070" height="276" loading="lazy"></a><figcaption>从概览查看数量，点击分类进入任务列表 · 点击放大</figcaption></figure>
     <p>列表为空时，先确认打开的是正确的项目。新克隆的仓库即使已经有 Markdown 文件，也需要先登记。可以请 AI 查找已有任务卡，用 <code>knotwork task register</code> 登记对应文件，避免为同一需求创建第二张卡。</p>
     <h3>2. 核对项目，启用本页操作</h3>
     <p>查看需求和进度可以一直保持只读。要确认任务或启动交付时，点击右上角「只读 · 启用操作」，核对项目名后再点「启用操作」。整页刷新或打开新页面后需要重新确认。切回只读不会撤销已受理的操作。</p>
-    <figure class="workbench-shot"><a href="images/workbench-access.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 操作权限对话框显示当前项目为借阅角，并列出允许的操作"><img src="images/workbench-access.png" alt="操作权限对话框显示当前项目为借阅角，并列出允许的操作" width="456" height="346" loading="lazy"></a><figcaption>核对项目名，再决定是否启用操作 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-access.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 操作权限对话框显示当前项目为借阅角，并列出允许的操作"><img src="images/workbench-access.png" alt="操作权限对话框显示当前项目为借阅角，并列出允许的操作" width="440" height="298" loading="lazy"></a><figcaption>核对项目名，再决定是否启用操作 · 点击放大</figcaption></figure>
     <p>若显示「服务只读」，请检查启动参数和<a href="#config">项目配置</a>中的 <code>web.read_only</code>。前面的只读服务需先用 Ctrl+C 停止。经项目授权后，可用 <code>knotwork web --allow-write</code> 重新启动，再在页面确认权限。</p>
     <h3>3. 确认任务范围</h3>
     <p>在「任务」选中 0001，打开「需求」。这次只允许改 README.md，原有借阅规则必须保留。确认范围和验收标准无误后点「确认任务」。这一步不会启动 Agent。若需求还需调整，先修订任务卡。</p>
-    <figure class="workbench-shot"><a href="images/workbench-manage.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务列表选中了 0001，详情显示借阅范围、验收标准和确认任务按钮"><img src="images/workbench-manage.png" alt="任务列表选中了 0001，详情显示借阅范围、验收标准和确认任务按钮" width="1200" height="760" loading="lazy"></a><figcaption>确认任务前，先读完「需求」中的验收标准 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-manage.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务 0001 的需求面板显示借阅范围、验收标准和确认任务按钮"><img src="images/workbench-manage.png" alt="任务 0001 的需求面板显示借阅范围、验收标准和确认任务按钮" width="710" height="608" loading="lazy"></a><figcaption>确认任务前，先读完「需求」中的验收标准 · 点击放大</figcaption></figure>
     <p>这里展示的是当前登记文件。交付使用已提交的版本。启动前请核对 Git 中的改动，把本次任务卡和所需附件提交到目标分支。可以让 AI 列出文件，核对后单独授权它提交。</p>
     <h3>4. 启动交付，保留人工验收</h3>
     <p>先确认已安装并登录项目所选的 Agent CLI。切到「交付」，点「启动交付」查看设置。若已有未关闭的交付，直接打开原记录。</p>
-    <figure class="workbench-shot"><a href="images/workbench-start.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务 0001 已确认，交付标签中可见启动交付入口"><img src="images/workbench-start.png" alt="任务 0001 已确认，交付标签中可见启动交付入口" width="858" height="283" loading="lazy"></a><figcaption>「交付 0」表示这个任务还没有交付记录 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-start.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务 0001 已确认，交付标签中可见启动交付入口"><img src="images/workbench-start.png" alt="任务 0001 已确认，交付标签中可见启动交付入口" width="710" height="234" loading="lazy"></a><figcaption>「交付 0」表示这个任务还没有交付记录 · 点击放大</figcaption></figure>
     <p>核对项目、分支、修订上限和实现与评审所用的配置。第一次建议勾选「人工验收」，这样获批并完成项目要求的验证后会停下来等你检查。示例只改文档，无需授权浏览器。确定后再点击弹窗底部的「启动交付」。</p>
-    <figure class="workbench-shot"><a href="images/workbench-settings.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 启动交付对话框勾选人工验收，浏览器授权保持关闭"><img src="images/workbench-settings.png" alt="启动交付对话框勾选人工验收，浏览器授权保持关闭" width="560" height="684" loading="lazy"></a><figcaption>启动前的设置示例，项目路径已替换 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-settings.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 启动交付对话框勾选人工验收，浏览器授权保持关闭"><img src="images/workbench-settings.png" alt="启动交付对话框勾选人工验收，浏览器授权保持关闭" width="560" height="764" loading="lazy"></a><figcaption>启动前的设置示例，项目路径已替换 · 点击放大</figcaption></figure>
     <h3>5. 看进度，核对实际改动</h3>
     <p>点击「进入交付工作区」，沿左侧时间线选中实现、评审或验证步骤。右侧「概要」显示该步的结果。评审者写下的检查记录与项目实际运行的验证结果分别查看。示例未配置自动验证，不能据此判断测试已通过。</p>
     <p>点交付总览下的「代码变更」看整体差异，或点某个步骤里的「代码变更」核对那一轮。点文件名查看增删行。在这个例子中，确认新增的归还说明正确，并检查原有的借阅规则是否保留。</p>
-    <figure class="workbench-shot"><a href="images/workbench-diff.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 交付时间线与修改前后对照，README.md 仅增加一行归还说明"><img src="images/workbench-diff.png" alt="交付时间线与修改前后对照，README.md 仅增加一行归还说明" width="1171" height="369" loading="lazy"></a><figcaption>模拟交付记录，绿色行是本次新增的归还说明 · 点击放大</figcaption></figure>
+    <figure class="workbench-shot"><a href="images/workbench-diff.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 交付时间线与修改前后对照，README.md 仅增加一行归还说明"><img src="images/workbench-diff.png" alt="交付时间线与修改前后对照，README.md 仅增加一行归还说明" width="1070" height="318" loading="lazy"></a><figcaption>模拟交付记录，绿色行是本次新增的归还说明 · 点击放大</figcaption></figure>
     <p>需要暂停时先请求暂停，等界面确认可以接手再手动改任务工作树。只看到「已暂停」还不够。遇到断连或结果不明，先刷新并核对原交付时间线，避免重复操作。</p>
     <h3>6. 验收与集成分开确认</h3>
     <p>看到「等待验收」后，由你选择「验收通过」或「反馈并打回」。打回时写清遗漏和预期结果，会消耗修订次数。未要求人工验收的交付可能直接完成。</p>

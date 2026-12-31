@@ -100,8 +100,8 @@ dt,dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
 footer .wrap{flex-wrap:wrap}
 
 .guide-links{display:flex;gap:12px 30px;flex-wrap:wrap}
-.workbench-shot{margin:22px 0 28px;text-align:center}
+.workbench-shot{margin:24px 0 32px;text-align:center}
 .workbench-shot a{display:block;width:fit-content;max-width:100%;margin:auto;cursor:zoom-in}
-.workbench-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:white}
+.workbench-shot img{display:block;max-width:100%;height:auto;border-radius:10px;background:white;box-shadow:0 0 0 1px var(--line),0 4px 16px #163e3009}
 .workbench-shot figcaption{margin:9px 0 0;color:var(--muted);font-size:14px}
 @media(min-width:761px){.guide aside{max-height:calc(100vh - 64px);overflow:auto}}
