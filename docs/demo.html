@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>借阅角 · Knotwork 工作台体验版</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="27" height="27">Knotwork</a>
+  <span class="project">/　借阅角</span>
+  <nav aria-label="工作台"><button data-action="home">概览</button><button data-action="tasks">任务</button></nav>
+  <div class="tools"><a href="guide.html#web">操作指南 ↗</a><button data-action="reset">重置体验</button></div>
+</header>
+<div class="banner"><strong>交互体验</strong><span>数据和操作均为模拟。仅在本页生效，刷新即重置，不调用 AI 或写入 Git。</span></div>
+<main id="app"><noscript>请启用 JavaScript 运行本地模拟，或阅读<a href="guide.html#web">工作台图解</a>。</noscript></main>
+<div id="status" role="status"></div>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div>
+<div class="actions"><button data-action="cancel">取消</button><button class="primary" id="submit" data-action="submit"></button></div></dialog>
+<footer><span>© 2026 Authine</span><a href="legal.html">版权与许可</a><a href="guide.html#builds">安装本地版 →</a></footer>
+</body>
+</html>
