@@ -22,6 +22,9 @@
 </div></header>
 <main class="wrap guide">
   <aside><strong>使用指南</strong>
+    <a href="#ways">选择操作方式</a>
+    <a href="#assistant">让 AI 操作 CLI</a>
+    <a href="#web">Web 工作台图解</a>
     <a href="#first">本地快速开始</a>
     <a href="#delivery">第一次 AI 交付</a>
     <a href="#config">项目配置</a>
@@ -31,9 +34,52 @@
   </aside>
   <article>
     <div class="kicker">GET STARTED</div>
-    <h1 id="first">本地快速开始</h1>
+    <h1 id="ways">用你习惯的方式交付</h1>
+    <p>先<a href="#builds">安装 Knotwork</a>，再在本地 Git 项目中选择一种方式。你可以<a href="#assistant">让 AI 帮你查进度、准备任务卡</a>，也可以<a href="#web">打开 Web 工作台</a>，自己看改动、做验收。两种方式能在同一份本地仓库里接着用。</p>
+    <p>还没有练习项目？先按<a href="#first">本地快速开始</a>创建第一张卡，再回到这里。下面沿用「借阅角」的 0001 号任务。截图来自开发预览版，均使用虚构数据。</p>
+    <h2 id="assistant">让 AI 通过 CLI 操作</h2>
+    <p>在项目目录打开能执行本机命令的 Codex 或 Claude Code 会话，把下面的话发给 AI。把任务编号换成自己的。只查询状态无需安装写卡技能。</p>
+    <h3>先问进度</h3>
+    <pre>请用本机 Knotwork CLI 只读查看当前项目。列出需要我处理的任务，重点看 0001。告诉我它停在哪一步、最近一次评审结论、项目验证是否通过、下一步需要谁操作。没有记录就说未执行或无法确认。不要修改任务、提交文件或启动交付。</pre>
+    <h3>准备好任务，再由我决定何时启动</h3>
+    <p>需要新任务时先看<a href="#skill">如何用技能写卡</a>。已有任务时，可以让 AI 检查提交准备情况。</p>
+    <pre>请用 Knotwork CLI 和 Git 核对 0001 的任务卡、附件、当前分支和未提交的改动。列出启动前还缺什么，给我看准备提交的文件清单。先不要提交、确认任务或启动交付。</pre>
+    <p>如果决定委托 AI 启动，可在自行核对并提交任务卡后再发送下一条。此操作可能产生模型费用。已在网页启动的交付只需查询进度。</p>
+    <pre>我已确认 0001 的范围并提交任务卡。请先检查有没有未关闭的交付。有就只汇报进度。没有且满足启动条件时，用 Knotwork 启动一次要求我人工验收的交付。需要额外授权或遇到冲突时先停下告诉我。不要替我验收、集成或清理工作区。</pre>
+    <p>若使用并排安装的 <code>knotwork-preview</code>，告诉 AI 使用这个命令名。也可以让它在当前项目启动本地工作台，返回访问地址并保留服务，后续操作由你在浏览器里完成。</p>
+    <h2 id="web">Web 工作台图解</h2>
+    <p>进入目标 Git 项目，只需执行一次下面的启动命令。浏览器会打开关联这个项目的本地工作台。若未自动打开，复制终端实际显示的地址。官网只提供指南和下载，无法读取你的项目。</p>
+    <pre>knotwork web</pre>
+    <p>保持终端运行。只想浏览时可用 <code>knotwork web --read-only</code>，此时不能在页面启用操作。本地服务没有账户认证，请只在可信主机使用，避免转发端口。分享截图前留意路径、会话、日志和未跟踪文件。</p>
+    <h3>1. 从概览找到任务</h3>
+    <p>先看左上角的项目名。想知道哪里需要你决定，点「待处理」；想找已具备集成条件的交付，点「待集成」。要看全部任务，点顶栏「任务」，按编号或标题搜索。</p>
+    <figure class="workbench-shot"><a href="images/workbench-overview.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 借阅角概览，待开始为 3，右上角可启用操作"><img src="images/workbench-overview.png" alt="借阅角概览，待开始为 3，右上角可启用操作" width="1200" height="259" loading="lazy"></a><figcaption>从概览查看数量，点击分类进入任务列表 · 点击放大</figcaption></figure>
+    <p>列表为空时，先确认打开的是正确的项目。新克隆的仓库即使已经有 Markdown 文件，也需要先登记。可以请 AI 查找已有任务卡，用 <code>knotwork task register</code> 登记对应文件，避免为同一需求创建第二张卡。</p>
+    <h3>2. 核对项目，启用本页操作</h3>
+    <p>查看需求和进度可以一直保持只读。要确认任务或启动交付时，点击右上角「只读 · 启用操作」，核对项目名后再点「启用操作」。整页刷新或打开新页面后需要重新确认。切回只读不会撤销已受理的操作。</p>
+    <figure class="workbench-shot"><a href="images/workbench-access.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 操作权限对话框显示当前项目为借阅角，并列出允许的操作"><img src="images/workbench-access.png" alt="操作权限对话框显示当前项目为借阅角，并列出允许的操作" width="456" height="346" loading="lazy"></a><figcaption>核对项目名，再决定是否启用操作 · 点击放大</figcaption></figure>
+    <p>若显示「服务只读」，请检查启动参数和<a href="#config">项目配置</a>中的 <code>web.read_only</code>。前面的只读服务需先用 Ctrl+C 停止。经项目授权后，可用 <code>knotwork web --allow-write</code> 重新启动，再在页面确认权限。</p>
+    <h3>3. 确认任务范围</h3>
+    <p>在「任务」选中 0001，打开「需求」。这次只允许改 README.md，原有借阅规则必须保留。确认范围和验收标准无误后点「确认任务」。这一步不会启动 Agent。若需求还需调整，先修订任务卡。</p>
+    <figure class="workbench-shot"><a href="images/workbench-manage.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务列表选中了 0001，详情显示借阅范围、验收标准和确认任务按钮"><img src="images/workbench-manage.png" alt="任务列表选中了 0001，详情显示借阅范围、验收标准和确认任务按钮" width="1200" height="760" loading="lazy"></a><figcaption>确认任务前，先读完「需求」中的验收标准 · 点击放大</figcaption></figure>
+    <p>这里展示的是当前登记文件。交付使用已提交的版本。启动前请核对 Git 中的改动，把本次任务卡和所需附件提交到目标分支。可以让 AI 列出文件，核对后单独授权它提交。</p>
+    <h3>4. 启动交付，保留人工验收</h3>
+    <p>先确认已安装并登录项目所选的 Agent CLI。切到「交付」，点「启动交付」查看设置。若已有未关闭的交付，直接打开原记录。</p>
+    <figure class="workbench-shot"><a href="images/workbench-start.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 任务 0001 已确认，交付标签中可见启动交付入口"><img src="images/workbench-start.png" alt="任务 0001 已确认，交付标签中可见启动交付入口" width="858" height="283" loading="lazy"></a><figcaption>「交付 0」表示这个任务还没有交付记录 · 点击放大</figcaption></figure>
+    <p>核对项目、分支、修订上限和实现与评审所用的配置。第一次建议勾选「人工验收」，这样获批并完成项目要求的验证后会停下来等你检查。示例只改文档，无需授权浏览器。确定后再点击弹窗底部的「启动交付」。</p>
+    <figure class="workbench-shot"><a href="images/workbench-settings.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 启动交付对话框勾选人工验收，浏览器授权保持关闭"><img src="images/workbench-settings.png" alt="启动交付对话框勾选人工验收，浏览器授权保持关闭" width="560" height="684" loading="lazy"></a><figcaption>启动前的设置示例，项目路径已替换 · 点击放大</figcaption></figure>
+    <h3>5. 看进度，核对实际改动</h3>
+    <p>点击「进入交付工作区」，沿左侧时间线选中实现、评审或验证步骤。右侧「概要」显示该步的结果。评审者写下的检查记录与项目实际运行的验证结果分别查看。示例未配置自动验证，不能据此判断测试已通过。</p>
+    <p>点交付总览下的「代码变更」看整体差异，或点某个步骤里的「代码变更」核对那一轮。点文件名查看增删行。在这个例子中，确认新增的归还说明正确，并检查原有的借阅规则是否保留。</p>
+    <figure class="workbench-shot"><a href="images/workbench-diff.png" target="_blank" rel="noopener" aria-label="在新标签页查看原图 · 交付时间线与修改前后对照，README.md 仅增加一行归还说明"><img src="images/workbench-diff.png" alt="交付时间线与修改前后对照，README.md 仅增加一行归还说明" width="1171" height="369" loading="lazy"></a><figcaption>模拟交付记录，绿色行是本次新增的归还说明 · 点击放大</figcaption></figure>
+    <p>需要暂停时先请求暂停，等界面确认可以接手再手动改任务工作树。只看到「已暂停」还不够。遇到断连或结果不明，先刷新并核对原交付时间线，避免重复操作。</p>
+    <h3>6. 验收与集成分开确认</h3>
+    <p>看到「等待验收」后，由你选择「验收通过」或「反馈并打回」。打回时写清遗漏和预期结果，会消耗修订次数。未要求人工验收的交付可能直接完成。</p>
+    <p>验收通过后，确认目标分支正确、主工作树和暂存区干净，再点「集成」，核对弹窗后提交操作。看到「已集成」再确认结果。若提示「集成结果未知」，Git 可能已写入，请用「核对原结果」，不要重复集成或清理工作区。</p>
+    <p>关闭标签页不会停止交付或本地服务。使用完毕，在启动终端按 Ctrl+C 停止工作台。需要重新查看时，在同一项目再次启动即可。</p>
+    <h2 id="first">本地快速开始</h2>
     <p>准备好 Git 和<a href="#builds">带 Web 工作台的 Knotwork</a>，就能在一个空仓库里创建任务并浏览工作台。这一步无需 AI 账号。</p>
-    <p>已有项目可直接查看<a href="#config">项目配置</a>和<a href="#skill">让 AI 写任务卡</a>。下方练习用默认配置手动建卡。</p>
+    <p>打算手动练习时，按下面三步操作。已有项目可直接查看<a href="#config">项目配置</a>和<a href="#skill">让 AI 写任务卡</a>。下方练习用默认配置手动建卡。</p>
     <h3>1. 创建独立的练习仓库</h3>
     <p>在 macOS 或 Linux 终端执行。后续命令沿用同一个终端。</p>
     <pre>knotwork --version &amp;&amp; git --version
@@ -58,6 +104,7 @@ knotwork task show 0001</pre>
     <h3>3. 在工作台核对需求</h3>
     <pre>knotwork web --read-only</pre>
     <p>在浏览器的任务列表中找到 0001，检查标题和正文。按 Ctrl+C 停止服务。请在可信本机使用，服务没有账户认证，避免转发端口或分享会话及命令日志。</p>
+    <p>接下来可按<a href="#web">工作台图解</a>操作，也可以继续使用下方命令。同一任务只需启动一次。</p>
     <h2 id="delivery">第一次 AI 交付</h2>
     <p>以下步骤会调用 AI 服务，可能产生费用。先准备好已登录且支持所需权限的 Codex CLI 和 Git 提交身份。在练习仓库内确认任务卡已保存，再把需求与示例文件提交到当前分支。</p>
     <pre>git add .gitignore README.md specs/0001-return-book.md
