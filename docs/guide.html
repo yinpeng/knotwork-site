@@ -204,7 +204,8 @@ knotwork task show 0001</pre>
       <dt>打开只读工作台</dt><dd>knotwork web --read-only</dd>
     </dl>
     <h2 id="builds">安装与升级</h2>
-    <p>Knotwork 0.1.0-dev · f121aecf55e3 · 开发预览版。安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
+    <p>当前推荐版本为 <a href="releases.html">0.1.0-alpha.1</a>。已安装首发包的用户无需重装。运行 <code>knotwork --version</code>，若同时显示 <code>0.1.0-dev</code> 和 <code>f121aecf55e3</code>，即为本版。</p>
+    <p>安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
     <pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre>
     <p>安装包附带<a href="#package">配置模板和技能目录</a>。可以按<a href="#config">项目配置</a>选用工具链，或<a href="#skill">让 AI 起草第一张任务卡</a>。</p>
     <p>首次安装和升级使用同一条命令。升级前请先结束正在运行的交付并关闭工作台，安装期间不要手动改动安装目录。脚本不会停止正在运行的进程。</p>

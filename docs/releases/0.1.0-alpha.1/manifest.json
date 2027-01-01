@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0-alpha.1",
+  "prerelease": true,
+  "published_at": "2026-12-31T15:00:35Z",
+  "version_basis": "retrospective",
+  "binary_version": "0.1.0-dev",
+  "source_commit": "f121aecf55e3c4ea4065236d4e18ea066a951656",
+  "source_tag": "v0.1.0-alpha.1",
+  "release_url": "https://github.com/yinpeng/knotwork-site/releases/tag/v0.1.0-dev.f121aecf55e3",
+  "distribution_tag": "v0.1.0-dev.f121aecf55e3",
+  "distribution_commit": "ccad3c8e6db34f73fd14a3e8cb4db6dae0816008",
+  "assets": [
+    {
+      "name": "PREVIEW.txt",
+      "bytes": 2177,
+      "sha256": "488435b0ac97119eb65b9398e9f005656105e6d2812052a3d5fb6edb3ee9620b",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/PREVIEW.txt"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 235,
+      "sha256": "a6f94bb69404d671481711544ffa5b1e65eadc059e44990555eb39ba81cccf43",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/SHA256SUMS"
+    },
+    {
+      "name": "knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz",
+      "bytes": 4351964,
+      "sha256": "abe52b792a9244847c08027210c0781d887b3630f8f9364a0c75e4db9c0afb90",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz",
+      "platform": "linux-x86_64",
+      "built_at": "2026-12-31T14:56:59Z"
+    },
+    {
+      "name": "knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz",
+      "bytes": 4471164,
+      "sha256": "5d2b03ac634a2df80f61c9122a2a4b5c222f87359c562a823d1801603d2670c0",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz",
+      "platform": "macos-arm64",
+      "built_at": "2026-12-31T14:53:03Z"
+    }
+  ]
+}
