@@ -27,13 +27,14 @@ install_knotwork() (
     die() { printf '%s\n' "$*" >&2; exit 1; }
     [ "$(id -u)" != 0 ] || die '请用普通用户安装，无需 sudo。'
     case "$(uname -s)-$(uname -m)" in
-        Darwin-arm64) platform=macos-arm64; digest=5d2b03ac634a2df80f61c9122a2a4b5c222f87359c562a823d1801603d2670c0 ;;
-        Linux-x86_64) platform=linux-x86_64; digest=abe52b792a9244847c08027210c0781d887b3630f8f9364a0c75e4db9c0afb90 ;;
+        Darwin-arm64) platform=macos-arm64; digest=309eb6a4e770fd5f44c5603281e6a73bb55bea75f02334e713ca8e6b9dba3275 ;;
+        Linux-x86_64) platform=linux-x86_64; digest=d0b8bf2e5f6a7f6aa0232d75133410be8c6c9be6ed2bff078a7dfc026ccb0df8 ;;
         *) die '本预览版支持 macOS Apple Silicon 和 Linux x86_64 (glibc)。' ;;
     esac
     [ "$#" -le 1 ] || die '用法：sh install.sh [本地预览包.tar.gz]'
-    version=0.1.0-dev
-    revision=f121aecf55e3
+    version=0.1.0-alpha.2
+    release_tag=v0.1.0-alpha.2
+    revision=21fe950bc5ae
     base=knotwork-$version-$revision-$platform
     bin=${KNOTWORK_INSTALL_DIR:-"$HOME/.local/bin"}
     case "$bin" in /*) ;; *) die '安装目录需为绝对路径。';; esac
@@ -82,7 +83,7 @@ install_knotwork() (
     if [ "$#" -eq 1 ]; then
         cat <"$1" > "$temp/pkg"
     else
-        curl --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 20 --retry 2 "https://github.com/yinpeng/knotwork-site/releases/download/v$version.$revision/$base.tar.gz" -o "$temp/pkg"
+        curl --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 20 --retry 2 "https://github.com/yinpeng/knotwork-site/releases/download/$release_tag/$base.tar.gz" -o "$temp/pkg"
     fi
     if command -v sha256sum >/dev/null 2>&1; then
         sum=$(sha256sum < "$temp/pkg")

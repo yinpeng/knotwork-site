@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0-alpha.2",
+  "prerelease": true,
+  "status": "published",
+  "published_at": "2027-01-01T05:27:37Z",
+  "previous_version": "0.1.0-alpha.1",
+  "feature_baseline": "eedd74d59f9afe5b37d2006e2a9d9060a61bb923",
+  "binary_version": "0.1.0-alpha.2",
+  "source_tag": "v0.1.0-alpha.2",
+  "source_commit": "21fe950bc5aee60ae3c426d33154054d3d419373",
+  "distribution_tag": "v0.1.0-alpha.2",
+  "distribution_commit": "df58f771a7916acfe08b9a88251f179368eca5ea",
+  "release_url": "https://github.com/yinpeng/knotwork-site/releases/tag/v0.1.0-alpha.2",
+  "assets": [
+    {
+      "name": "knotwork-0.1.0-alpha.2-21fe950bc5ae-linux-x86_64.tar.gz",
+      "platform": "linux-x86_64",
+      "built_at": "2027-01-01T04:31:22Z",
+      "bytes": 4406922,
+      "sha256": "d0b8bf2e5f6a7f6aa0232d75133410be8c6c9be6ed2bff078a7dfc026ccb0df8",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-linux-x86_64.tar.gz"
+    },
+    {
+      "name": "knotwork-0.1.0-alpha.2-21fe950bc5ae-macos-arm64.tar.gz",
+      "platform": "macos-arm64",
+      "built_at": "2027-01-01T04:30:31Z",
+      "bytes": 4502792,
+      "sha256": "309eb6a4e770fd5f44c5603281e6a73bb55bea75f02334e713ca8e6b9dba3275",
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-macos-arm64.tar.gz"
+    },
+    {
+      "name": "PREVIEW.txt",
+      "sha256": "488435b0ac97119eb65b9398e9f005656105e6d2812052a3d5fb6edb3ee9620b",
+      "bytes": 2177,
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/PREVIEW.txt"
+    },
+    {
+      "name": "SHA256SUMS",
+      "sha256": "c243342b1a24a1f8b740e6fbb92c46b24f9dd77ebac07e0f2c879b5c94316559",
+      "bytes": 243,
+      "url": "https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/SHA256SUMS"
+    }
+  ],
+  "packaging_commit": "1bf174a44397a2b0d957fd8688f2bae23bdb967c"
+}

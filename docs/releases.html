@@ -21,18 +21,29 @@
   </nav>
 </div></header>
 <main class="wrap guide">
-  <aside><strong>更新日志</strong><a href="#alpha1">0.1.0-alpha.1</a><a href="#download">下载与校验</a><a href="guide.html#builds">安装与升级</a></aside>
+  <aside><strong>更新日志</strong><a href="#alpha2">0.1.0-alpha.2</a><a href="#upgrade">升级须知</a><a href="#download">下载与校验</a><a href="#alpha1">0.1.0-alpha.1</a><a href="guide.html#builds">安装与升级</a></aside>
   <article>
     <div class="kicker">更新日志</div>
-    <h1 id="alpha1">0.1.0-alpha.1</h1>
+    <h1 id="alpha2">0.1.0-alpha.2</h1>
+    <p>2027 年 1 月 1 日 · 预览版</p>
+    <p>工作台现在可以展开交付阶段、切换修订与复审轮次，点击步骤编号直接查看记录。返回任务时会恢复原来的节点、轮次和阅读位置。</p>
+    <p>交付先同步主干并准备环境，再登记步骤。使用 <code>--detach</code> 后可能暂时没有 Run ID，可用 <code>knotwork delivery show &lt;TASK_ID&gt;</code> 查看进度。评审能看到同步前的原始报告，新候选仍需重新评审和验证。</p>
+    <h2 id="upgrade">从 Alpha 1 升级</h2>
+    <p><strong>请先用旧版结束交付，保存报告，再关闭工作台并备份项目和运行目录。</strong> 新版可以读取部分旧任务摘要，但可能拒绝查看旧 Run 详情或接手暂停交付。保留旧版和升级前的备份，不要修改请求文件里的版本号。</p>
+    <p>按<a href="guide.html#builds">安装指南</a>重复运行安装命令。检查 <code>knotwork --version</code> 显示 <code>0.1.0-alpha.2</code> 和提交 <code>21fe950bc5ae</code>。</p>
+    <h2 id="download">下载与校验</h2>
+    <p>请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对 SHA-256。macOS 版未经 Apple Developer ID 签名和公证。</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-linux-x86_64.tar.gz">Linux · x86_64（glibc 2.28 及以上，需 libgcc_s）</a></p><p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-macos-arm64.tar.gz">macOS · Apple Silicon</a></p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/SHA256SUMS">SHA-256 校验清单</a> · <a href="releases/0.1.0-alpha.2/manifest.json">发布清单</a> · <a href="releases/0.1.0-alpha.2/RELEASE-NOTES.md">完整发布说明</a> · <a href="https://github.com/yinpeng/knotwork-site/releases/tag/v0.1.0-alpha.2">GitHub Release</a></p>
+    <h2 id="alpha1">0.1.0-alpha.1</h2>
     <p>2026 年 12 月 31 日 · 首个公开预览版</p>
-    <p><strong>首发包用户无需重装。</strong> 我们为首次公开的构建补记了这个版本号。安装包、校验值和下载地址保持原样。核对版本时，请同时检查命令输出中的 <code>0.1.0-dev</code> 和提交号 <code>f121aecf55e3</code>。</p>
+    <p><strong>首发版本号补记。</strong> 我们为首次公开的构建补记了这个版本号。安装包、校验值和下载地址保持原样。核对版本时，请同时检查命令输出中的 <code>0.1.0-dev</code> 和提交号 <code>f121aecf55e3</code>。</p>
     <pre>knotwork --version</pre>
     <h2>首版可以做什么</h2>
     <p>把需求写成 Markdown 任务卡，在独立 Git 工作树里让 AI 实现、独立评审并按反馈修订。实现和评审可以分别使用 Codex 或 Claude Code。</p>
     <p>在本地 Web 工作台查看代码差异、评审结论和项目验证记录。需要自己把关时，启动交付时勾选人工验收，验收通过后再集成。</p>
-    <h2 id="download">下载与校验</h2>
-    <p>首次使用可按<a href="guide.html#builds">安装指南</a>自动选包，或手动下载。macOS 版未经 Apple Developer ID 签名和公证。手动下载后请核对摘要。</p>
+    <h3>首发包与校验</h3>
+    <p>以下为历史版本，仅供核对和恢复。macOS 版未经 Apple Developer ID 签名和公证。手动下载后请核对摘要。</p>
     <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz">macOS · Apple Silicon</a></p><p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz">Linux · x86_64（glibc，需 libgcc_s）</a></p>
     <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/SHA256SUMS">SHA-256 校验清单</a> · <a href="releases/0.1.0-alpha.1/manifest.json">发布清单</a> · <a href="https://github.com/yinpeng/knotwork-site/releases/tag/v0.1.0-dev.f121aecf55e3">GitHub Release</a></p>
     <h3>升级与兼容性</h3>

@@ -204,7 +204,8 @@ knotwork task show 0001</pre>
       <dt>打开只读工作台</dt><dd>knotwork web --read-only</dd>
     </dl>
     <h2 id="builds">安装与升级</h2>
-    <p>当前推荐版本为 <a href="releases.html">0.1.0-alpha.1</a>。已安装首发包的用户无需重装。运行 <code>knotwork --version</code>，若同时显示 <code>0.1.0-dev</code> 和 <code>f121aecf55e3</code>，即为本版。</p>
+    <p>当前推荐版本为 <a href="releases.html#alpha2">0.1.0-alpha.2</a>。安装后用 <code>knotwork --version</code> 核对版本和提交 <code>21fe950bc5ae</code>。</p>
+    <p><strong>从 Alpha 1 升级前，请先用旧版结束交付并保存报告。</strong> 仅暂停可能导致新版无法接手。关闭工作台，备份项目和 <code>.knotwork/</code>，如有外部运行目录请一并备份。<a href="releases.html#upgrade">查看兼容性说明</a>。</p>
     <p>安装前请阅读<a href="PREVIEW.txt">预览版使用许可</a>并核对<a href="install.sh">脚本</a>。使用普通用户运行，需 curl、tar 和 SHA-256 工具。</p>
     <pre>curl -fsSL https://yinpeng.github.io/knotwork-site/install.sh | sh</pre>
     <p>安装包附带<a href="#package">配置模板和技能目录</a>。可以按<a href="#config">项目配置</a>选用工具链，或<a href="#skill">让 AI 起草第一张任务卡</a>。</p>
@@ -212,9 +213,9 @@ knotwork task show 0001</pre>
     <p>脚本识别 ~/.local/bin 下由本站安装的 knotwork 或 knotwork-preview。版本相同时直接退出。有新版时，先校验压缩包和版本、试运行，再切换命令链接，保留旧版目录。使用自定义安装目录时，升级需指定相同的 KNOTWORK_INSTALL_DIR。</p>
     <p>若已有 Cargo 等其他来源的 knotwork，本站版本使用 knotwork-preview 并排安装。请按终端提示核对 PATH，并在后续示例中使用实际命令名。</p>
     <h3>手动下载</h3>
-    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-macos-arm64.tar.gz">macOS · Apple Silicon</a>（未经 Developer ID 签名及 Apple 公证，系统可能阻止运行）</p>
-    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/knotwork-0.1.0-dev-f121aecf55e3-linux-x86_64.tar.gz">Linux · x86_64</a>（glibc 环境，需 libgcc_s）</p>
-    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-dev.f121aecf55e3/SHA256SUMS">SHA-256 校验清单</a>。手动安装时请核对摘要，解压并保留整个目录，运行 bin/knotwork --version。使用工作台需要 Git，调用 Agent 需另行配置对应 CLI。</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-macos-arm64.tar.gz">macOS · Apple Silicon</a>（未经 Developer ID 签名及 Apple 公证，系统可能阻止运行）</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/knotwork-0.1.0-alpha.2-21fe950bc5ae-linux-x86_64.tar.gz">Linux · x86_64</a>（glibc 2.28 及以上，需 libgcc_s）</p>
+    <p><a href="https://github.com/yinpeng/knotwork-site/releases/download/v0.1.0-alpha.2/SHA256SUMS">SHA-256 校验清单</a>。手动安装时请核对摘要，解压并保留整个目录，运行 bin/knotwork --version。使用工作台需要 Git，调用 Agent 需另行配置对应 CLI。</p>
     <a class="textlink" href="#first">返回快速开始 ↑</a>
   </article>
 </main>
